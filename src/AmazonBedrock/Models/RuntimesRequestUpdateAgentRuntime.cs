@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AmazonBedrock.Core.Extensions;
+using AmazonBedrock.Core.Models;
+
+namespace AmazonBedrock.Models;
+
+public record RuntimesRequestUpdateAgentRuntime
+{
+    /// <summary>
+    /// Exactly one member is set.
+    /// </summary>
+    [JsonPropertyName("agentRuntimeArtifact")]
+    public required AgentRuntimeArtifact AgentRuntimeArtifact
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// The updated IAM role ARN that provides permissions for the AgentCore Runtime.
+    /// </summary>
+    [JsonPropertyName("roleArn")]
+    public required string RoleArn
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("networkConfiguration")]
+    public NetworkConfiguration? NetworkConfiguration { get; init; }
+
+    /// <summary>
+    /// The updated description of the AgentCore Runtime.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("description")]
+    public string? Description { get; init; }
+
+    /// <summary>
+    /// Exactly one member is set.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("authorizerConfiguration")]
+    public AuthorizerConfiguration? AuthorizerConfiguration { get; init; }
+
+    /// <summary>
+    /// Exactly one member is set.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("requestHeaderConfiguration")]
+    public RequestHeaderConfiguration? RequestHeaderConfiguration { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("protocolConfiguration")]
+    public ProtocolConfiguration? ProtocolConfiguration { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("lifecycleConfiguration")]
+    public LifecycleConfiguration? LifecycleConfiguration { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("hooksConfiguration")]
+    public RuntimeHooksConfiguration? HooksConfiguration { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("metadataConfiguration")]
+    public RuntimeMetadataConfiguration? MetadataConfiguration { get; init; }
+
+    /// <summary>
+    /// Updated environment variables to set in the AgentCore Runtime environment.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("environmentVariables")]
+    public IReadOnlyDictionary<string, string>? EnvironmentVariables
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
+
+    /// <summary>
+    /// The updated filesystem configurations to mount into the AgentCore Runtime.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("filesystemConfigurations")]
+    public IReadOnlyList<FilesystemConfiguration>? FilesystemConfigurations { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("capacityProviderConfiguration")]
+    public CapacityProviderConfiguration? CapacityProviderConfiguration { get; init; }
+
+    /// <summary>
+    /// The updated version of the runtime platform to use for the AgentCore Runtime.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("platformVersion")]
+    public string? PlatformVersion { get; init; }
+
+    /// <summary>
+    /// The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between 8000 and 12000, excluding the reserved port 8443.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("allowedPorts")]
+    public IReadOnlyList<AllowedPort>? AllowedPorts { get; init; }
+
+    /// <summary>
+    /// The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("resourceConfigurations")]
+    public IReadOnlyList<ResourceConfiguration>? ResourceConfigurations { get; init; }
+
+    /// <summary>
+    /// A unique, case-sensitive identifier to ensure idempotency of the request.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("clientToken")]
+    public string? ClientToken { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RuntimesRequestUpdateAgentRuntime? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return AgentRuntimeArtifact.ValueEquals(other.AgentRuntimeArtifact)
+            && RoleArn.ValueEquals(other.RoleArn)
+            && NetworkConfiguration.ValueEquals(other.NetworkConfiguration)
+            && Description.ValueEquals(other.Description)
+            && AuthorizerConfiguration.ValueEquals(other.AuthorizerConfiguration)
+            && RequestHeaderConfiguration.ValueEquals(other.RequestHeaderConfiguration)
+            && ProtocolConfiguration.ValueEquals(other.ProtocolConfiguration)
+            && LifecycleConfiguration.ValueEquals(other.LifecycleConfiguration)
+            && HooksConfiguration.ValueEquals(other.HooksConfiguration)
+            && MetadataConfiguration.ValueEquals(other.MetadataConfiguration)
+            && EnvironmentVariables.ValueEquals(other.EnvironmentVariables)
+            && FilesystemConfigurations.ValueEquals(other.FilesystemConfigurations)
+            && CapacityProviderConfiguration.ValueEquals(other.CapacityProviderConfiguration)
+            && PlatformVersion.ValueEquals(other.PlatformVersion)
+            && AllowedPorts.ValueEquals(other.AllowedPorts)
+            && ResourceConfigurations.ValueEquals(other.ResourceConfigurations)
+            && ClientToken.ValueEquals(other.ClientToken)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(AgentRuntimeArtifact);
+        hash.AddValue(RoleArn);
+        hash.AddValue(NetworkConfiguration);
+        hash.AddValue(Description);
+        hash.AddValue(AuthorizerConfiguration);
+        hash.AddValue(RequestHeaderConfiguration);
+        hash.AddValue(ProtocolConfiguration);
+        hash.AddValue(LifecycleConfiguration);
+        hash.AddValue(HooksConfiguration);
+        hash.AddValue(MetadataConfiguration);
+        hash.AddValue(EnvironmentVariables);
+        hash.AddValue(FilesystemConfigurations);
+        hash.AddValue(CapacityProviderConfiguration);
+        hash.AddValue(PlatformVersion);
+        hash.AddValue(AllowedPorts);
+        hash.AddValue(ResourceConfigurations);
+        hash.AddValue(ClientToken);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}
